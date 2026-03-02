@@ -1,0 +1,125 @@
+<div class="min-h-screen flex items-center justify-center px-4 py-16">
+  <div class="w-full max-w-lg">
+
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <span class="badge text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full inline-block mb-5">
+        Student Enrollment
+      </span>
+      <h1 class="font-display text-4xl font-800 text-white mb-3 leading-tight">
+        Join EduTrack
+      </h1>
+      <p class="text-white/40 text-sm">Fill in your details to begin your learning journey.</p>
+    </div>
+
+    <!-- Error Alert -->
+    {{#if error}}
+    <div class="mb-6 px-4 py-3 rounded-xl text-sm"
+         style="background:rgba(255,60,80,0.12); border:1px solid rgba(255,60,80,0.3); color:#ff8c96;">
+      ⚠️ {{error}}
+    </div>
+    {{/if}}
+
+    <!-- Card -->
+    <div class="card rounded-2xl p-8 glow">
+      <form action="/register" method="POST" enctype="multipart/form-data" class="space-y-6" novalidate>
+
+        <!-- Full Name -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2" for="name">
+            Full Name
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="{{name}}"
+            placeholder="e.g. Alex Reyes"
+            required
+            class="input-field w-full rounded-xl px-4 py-3 text-sm"
+          />
+        </div>
+
+        <!-- Email Address -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2" for="email">
+            Email Address
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{email}}"
+            placeholder="alex@example.com"
+            required
+            class="input-field w-full rounded-xl px-4 py-3 text-sm"
+          />
+        </div>
+
+        <!-- Course Track -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2" for="course">
+            Course Track
+          </label>
+          <select
+            id="course"
+            name="course"
+            required
+            class="input-field w-full rounded-xl px-4 py-3 text-sm appearance-none cursor-pointer"
+          >
+            <option value="" disabled {{#unless course}}selected{{/unless}}>Select your track…</option>
+            <option value="Web Development" {{#if (eq course "Web Development")}}selected{{/if}}>🌐 Web Development</option>
+            <option value="Data Science" {{#if (eq course "Data Science")}}selected{{/if}}>📊 Data Science</option>
+            <option value="UX Design" {{#if (eq course "UX Design")}}selected{{/if}}>🎨 UX Design</option>
+            <option value="Cybersecurity" {{#if (eq course "Cybersecurity")}}selected{{/if}}>🛡️ Cybersecurity</option>
+            <option value="Cloud Computing" {{#if (eq course "Cloud Computing")}}selected{{/if}}>☁️ Cloud Computing</option>
+          </select>
+        </div>
+
+        <!-- Profile Picture -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2" for="profilePicture">
+            Profile Picture
+          </label>
+          <label for="profilePicture" class="file-drop rounded-xl px-4 py-8 flex flex-col items-center cursor-pointer">
+            <svg class="w-8 h-8 text-white/20 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+            <span id="file-label" class="text-sm text-white/40">Click to upload or drag & drop</span>
+            <span class="text-xs text-white/25 mt-1">JPG, JPEG, PNG accepted</span>
+            <input
+              type="file"
+              id="profilePicture"
+              name="profilePicture"
+              accept=".jpg,.jpeg,.png"
+              required
+              class="hidden"
+              onchange="updateLabel(this)"
+            />
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary w-full rounded-xl px-6 py-3.5 text-sm font-semibold text-white mt-2">
+          Complete Registration →
+        </button>
+
+      </form>
+    </div>
+
+    <p class="text-center text-white/20 text-xs mt-8">
+      EduTrack · Enrollment Portal · {{currentYear}}
+    </p>
+  </div>
+</div>
+
+<script>
+  function updateLabel(input) {
+    const label = document.getElementById('file-label');
+    if (input.files && input.files[0]) {
+      label.textContent = `✓ ${input.files[0].name}`;
+      label.style.color = '#b59cff';
+    }
+  }
+</script>
